@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ty's Building Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+            cursor: default;
+        }
+
+        #app {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+        }
+
+        /* Header */
+        #header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, rgba(0, 100, 200, 0.9) 0%, rgba(0, 200, 255, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            padding: 8px 20px;
+            z-index: 100;
+            border-bottom: 2px solid #00FFAA;
+            box-shadow: 0 4px 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8),
+                        0 0 10px rgba(0, 255, 255, 0.5);
+            letter-spacing: 0.5px;
+        }
+
+        /* Controls */
+        #controls {
+            position: absolute;
+            top: 60px;
+            left: 15px;
+            background: linear-gradient(135deg, rgba(0, 100, 200, 0.9) 0%, rgba(0, 200, 255, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #00FFAA;
+            width: 280px;
+            z-index: 50;
+            box-shadow: 0 8px 40px rgba(0, 255, 255, 0.4);
+        }
+
+        .control-section {
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .control-section:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+        .control-section h3 {
+            font-size: 13px;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .control-group {
+            margin-bottom: 12px;
+        }
+
+        .control-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12px;
+            color: #ffffff;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        select, input[type="range"], input[type="number"] {
+            width: 100%;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #00FFAA;
+            border-radius: 8px;
+            color: #000000;
+            font-size: 12px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        select option {
+            background: rgba(255, 255, 255, 0.95);
+            color: #000000;
+        }
+
+        select:focus, input[type="range"]:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #00FFFF;
+            box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slider-value {
+            display: inline-block;
+            min-width: 35px;
+            text-align: center;
+            background: linear-gradient(135deg, #00FFAA, #00CC88);
+            color: #000;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 255, 170, 0.4);
+            text-shadow: none;
+        }
+
+        .dimension-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        .dimension-group {
+            text-align: center;
+        }
+
+        .dimension-group label {
+            font-size: 10px;
+            color: #CCFFFF;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            border: 1px solid #00FFAA;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            flex: 1;
+            color: #ffffff;
+            font-size: 11px;
+        }
+
+        /* Stats */
+        #stats {
+            position: absolute;
+            top: 60px;
+            right: 15px;
+            background: linear-gradient(135deg, rgba(0, 100, 200, 0.9) 0%, rgba(0, 200, 255, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #FFAA00;
+            width: 220px;
+            z-index: 50;
+            box-shadow: 0 8px 40px rgba(255, 200, 0, 0.4);
+        }
+
+        .stat-item {
+            margin-bottom: 12px;
+        }
+
+        .stat-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            color: #CCFFFF;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        .stat-value {
+            font-size: 14px;
+            color: #FFFFFF;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .progress-container {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 3px;
+            border: 1px solid #00FFAA;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 16px;
+            background: transparent;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00FFAA, #00CC88);
+            transition: width 0.3s ease;
+            border-radius: 6px;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: #000;
+            font-weight: bold;
+            text-shadow: none;
+        }
+
+        /* Music Player */
+        #musicPlayer {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, rgba(0, 100, 200, 0.9) 0%, rgba(0, 200, 255, 0.9) 100%);
+            backdrop-filter: blur(20px);
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #FFAA00;
+            width: 240px;
+            z-index: 50;
+            box-shadow: 0 8px 40px rgba(255, 200, 0, 0.4);
+        }
+
+        .music-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, #00FFAA, #00CC88);
+            border: none;
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 255, 170, 0.4);
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 255, 170, 0.6);
+        }
+
+        .music-btn:active {
+            transform: scale(0.95);
+        }
+
+        .volume-control {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-control label {
+            font-size: 10px;
+            color: #CCFFFF;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .volume-slider {
+            flex: 1;
+        }
+
+        .music-info {
+            font-size: 10px;
+            color: #CCFFFF;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Canvas */
+        #viewer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Tooltip */
+        #tooltip {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(0, 100, 200, 0.95) 0%, rgba(0, 200, 255, 0.95) 100%);
+            color: #ffffff;
+            padding: 10px 15px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 200;
+            border: 2px solid #00FFAA;
+            border-radius: 10px;
+            display: none;
+            max-width: 200px;
+            box-shadow: 0 8px 40px rgba(0, 255, 255, 0.5);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Instructions */
+        #instructions {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, rgba(0, 100, 200, 0.9) 0%, rgba(0, 200, 255, 0.9) 100%);
+            padding: 10px 20px;
+            font-size: 11px;
+            color: #ffffff;
+            border: 2px solid #FFAA00;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 40px rgba(255, 200, 0, 0.4);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Loading Screen */
+        #loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .loading-text {
+            font-size: 20px;
+            color: #00FFFF;
+            margin-top: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8),
+                        0 0 20px rgba(0, 255, 255, 0.7);
+        }
+
+        /* Block Grid */
+        .block-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .block-option {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #00FFFF;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+        }
+
+        .block-option:hover {
+            transform: scale(1.2);
+            border-color: #00FFAA;
+            box-shadow: 0 6px 25px rgba(0, 255, 170, 0.5);
+        }
+
+        .block-option.active {
+            border: 2px solid #00FFAA;
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3), 
+                        0 6px 25px rgba(0, 255, 170, 0.6);
+        }
+
+        /* Block Status */
+        .block-status {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin-right: 6px;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+        .block-status.placed {
+            background: linear-gradient(135deg, #00FFAA, #00CC88);
+        }
+        .block-status.unplaced {
+            background: linear-gradient(135deg, #FF4444, #CC0000);
+        }
+
+        /* Cursor styles */
+        .grab-cursor {
+            cursor: grab !important;
+        }
+
+        .grabbing-cursor {
+            cursor: grabbing !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading">
+            <div class="loading-text">Loading Ty's Building Tools...</div>
+        </div>
+
+        <!-- Header -->
+        <header id="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🛠️ Ty's Building Tools</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Controls Panel -->
+        <div id="controls">
+            <div class="control-section">
+                <h3>Build Settings</h3>
+                <div class="control-group">
+                    <label for="modelSelect">Shape Type:</label>
+                    <select id="modelSelect">
+                        <option value="sphere">Sphere</option>
+                        <option value="cube">Cube</option>
+                        <option value="pyramid">Pyramid</option>
+                        <option value="dome">Dome</option>
+                        <option value="cylinder">Cylinder</option>
+                        <option value="torus">Torus</option>
+                        <option value="stairs">Stairs</option>
+                        <option value="arch">Arch</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Dimensions</h3>
+                <div class="control-group">
+                    <div class="dimension-controls">
+                        <div class="dimension-group">
+                            <label>Width</label>
+                            <input type="number" id="widthInput" min="3" max="100" value="11">
+                        </div>
+                        <div class="dimension-group">
+                            <label>Height</label>
+                            <input type="number" id="heightInput" min="3" max="100" value="11">
+                        </div>
+                        <div class="dimension-group">
+                            <label>Length</label>
+                            <input type="number" id="lengthInput" min="3" max="100" value="11">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Block Type</h3>
+                <div class="control-group">
+                    <div class="block-grid">
+                        <div class="block-option active" style="background: #E3E3E3" data-color="0xE3E3E3" data-name="Quartz"></div>
+                        <div class="block-option" style="background: #9C9C9C" data-color="0x9C9C9C" data-name="Stone"></div>
+                        <div class="block-option" style="background: #8B4513" data-color="0x8B4513" data-name="Wood"></div>
+                        <div class="block-option" style="background: #7CFC00" data-color="0x7CFC00" data-name="Grass"></div>
+                        <div class="block-option" style="background: #1E90FF" data-color="0x1E90FF" data-name="Lapis"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h3>Layer View</h3>
+                <div class="control-group">
+                    <label>Layer: <span id="layerValue" class="slider-value">1</span></label>
+                    <div class="slider-container">
+                        <input type="range" id="layerSlider" min="1" max="16" value="1">
+                    </div>
+                </div>
+                <div class="control-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="showAllLayers">
+                        <label for="showAllLayers">Show All Layers</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div id="stats">
+            <div class="stat-item">
+                <div class="stat-label">Construction Progress</div>
+                <div class="stat-value">
+                    <span class="block-status placed"></span>
+                    <span id="placedCount">0</span> / 
+                    <span id="totalCount">0</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        <div class="progress-text" id="progressText">0%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Current Layer</div>
+                <div class="stat-value" id="currentLayer">1/16</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Block Type</div>
+                <div class="stat-value" id="materialName">Quartz</div>
+            </div>
+        </div>
+
+        <!-- Music Player -->
+        <div id="musicPlayer">
+            <div class="music-controls">
+                <button class="music-btn" id="backBtn">⏮️</button>
+                <button class="music-btn" id="playPauseBtn">▶️</button>
+                <button class="music-btn" id="forwardBtn">⏭️</button>
+                <button class="music-btn" id="muteBtn">🔊</button>
+                <div class="volume-control">
+                    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100" value="50" step="1">
+                </div>
+            </div>
+            <div class="music-info">
+                Ambient Music
+            </div>
+        </div>
+
+        <!-- Canvas -->
+        <canvas id="viewer"></canvas>
+
+        <!-- Tooltip -->
+        <div id="tooltip"></div>
+
+        <!-- Instructions -->
+        <div id="instructions">
+            🎮 Right Click + Drag: Orbit • Scroll: Zoom • WASD: Move • Q/E: Up/Down • Left Click/Hold: Place Blocks
+        </div>
+    </div>
+
+    <!-- AUDIO WITH YOUR DROPBOX LINK -->
+    <audio id="audioPlayer" loop preload="none">
+        <source src="https://dl.dropboxusercontent.com/scl/fi/b4m7c4t0lp03mr5sjry0z/ambient.mp3.mp3?rlkey=cigm9n2w4rxjsfppews4pkl27&st=r5wzq69r&dl=1" type="audio/mpeg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.155.0/build/three.min.js"></script>
+    <script>
+        class TysBuildingTools {
+            constructor() {
+                this.scene = null;
+                this.camera = null;
+                this.renderer = null;
+                this.blocks = [];
+                this.hoveredBlock = null;
+                this.keys = {};
+                this.mouse = new THREE.Vector2();
+                this.raycaster = new THREE.Raycaster();
+                this.stats = {
+                    placed: 0,
+                    total: 0
+                };
+                
+                // AUDIO SYSTEM WITH YOUR MUSIC
+                this.audioPlayer = document.getElementById('audioPlayer');
+                this.isPlaying = false;
+                this.isMuted = false;
+                this.volume = 50;
+                this.audioLoaded = false;
+                
+                // Set initial volume
+                this.audioPlayer.volume = this.volume / 100;
+                
+                this.width = 11;
+                this.height = 11;
+                this.length = 11;
+                this.currentLayer = 1;
+                this.showAllLayers = false;
+                this.blockColor = 0xE3E3E3;
+                this.blockMaterial = 'Quartz';
+                this.placedColor = 0x00FFAA;
+                
+                // Camera control
+                this.cameraAnchor = true;
+                this.cameraRotation = new THREE.Vector2(Math.PI / 4, Math.PI / 6);
+                this.cameraDistance = 25;
+                this.cameraTarget = new THREE.Vector3(0, 0, 0);
+                this.isRightMouseDown = false;
+                this.isLeftMouseDown = false;
+                this.lastMousePosition = new THREE.Vector2();
+                this.lastPlacedBlock = null;
+                
+                this.init();
+            }
+
+            init() {
+                try {
+                    this.setupScene();
+                    this.setupRenderer();
+                    this.setupCamera();
+                    this.setupLighting();
+                    this.setupSeamlessSkybox();
+                    this.setupEventListeners();
+                    this.generateModel('sphere');
+                    this.hideLoading();
+                    this.animate();
+                } catch (error) {
+                    this.showError('Failed to initialize: ' + error.message);
+                    console.error('Initialization error:', error);
+                }
+            }
+
+            // AUDIO CONTROLS WITH YOUR MUSIC
+            togglePlayPause() {
+                try {
+                    if (!this.audioLoaded) {
+                        // First time playing - load the audio
+                        this.audioPlayer.load();
+                        this.audioLoaded = true;
+                    }
+
+                    if (this.isPlaying) {
+                        this.audioPlayer.pause();
+                        this.isPlaying = false;
+                        document.getElementById('playPauseBtn').textContent = '▶️';
+                    } else {
+                        const playPromise = this.audioPlayer.play();
+                        
+                        if (playPromise !== undefined) {
+                            playPromise.then(() => {
+                                this.isPlaying = true;
+                                document.getElementById('playPauseBtn').textContent = '⏸️';
+                            }).catch(error => {
+                                console.error('Audio play failed:', error);
+                                this.showError('Audio playback failed. Click play again or check browser permissions.');
+                                this.isPlaying = false;
+                                document.getElementById('playPauseBtn').textContent = '▶️';
+                            });
+                        }
+                    }
+                } catch (error) {
+                    console.error('Toggle play/pause error:', error);
+                    this.showError('Audio error: ' + error.message);
+                }
+            }
+
+            toggleMute() {
+                try {
+                    this.isMuted = !this.isMuted;
+                    this.audioPlayer.muted = this.isMuted;
+                    document.getElementById('muteBtn').textContent = this.isMuted ? '🔇' : '🔊';
+                } catch (error) {
+                    console.error('Toggle mute error:', error);
+                }
+            }
+
+            setVolume(volume) {
+                try {
+                    this.volume = volume;
+                    this.audioPlayer.volume = volume / 100;
+                } catch (error) {
+                    console.error('Set volume error:', error);
+                }
+            }
+
+            // Back button functionality (skip back 10 seconds)
+            skipBack() {
+                try {
+                    this.audioPlayer.currentTime = Math.max(0, this.audioPlayer.currentTime - 10);
+                } catch (error) {
+                    console.error('Skip back error:', error);
+                }
+            }
+
+            // Forward button functionality (skip forward 10 seconds)
+            skipForward() {
+                try {
+                    this.audioPlayer.currentTime = Math.min(this.audioPlayer.duration, this.audioPlayer.currentTime + 10);
+                } catch (error) {
+                    console.error('Skip forward error:', error);
+                }
+            }
+
+            setupScene() {
+                this.scene = new THREE.Scene();
+                this.scene.background = new THREE.Color(0x001F3F);
+            }
+
+            setupSeamlessSkybox() {
+                try {
+                    const skyboxGeometry = new THREE.SphereGeometry(500, 128, 128);
+                    
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 2048;
+                    canvas.height = 1024;
+                    const context = canvas.getContext('2d');
+                    
+                    const centerX = canvas.width / 2;
+                    const centerY = canvas.height / 2;
+                    const radius = Math.max(canvas.width, canvas.height) * 0.8;
+                    
+                    const gradient = context.createRadialGradient(
+                        centerX, centerY, 0,
+                        centerX, centerY, radius
+                    );
+                    
+                    gradient.addColorStop(0, '#0074D9');
+                    gradient.addColorStop(0.3, '#39CCCC');
+                    gradient.addColorStop(0.6, '#7FDBFF');
+                    gradient.addColorStop(1, '#001F3F');
+                    
+                    context.fillStyle = gradient;
+                    context.fillRect(0, 0, canvas.width, canvas.height);
+                    
+                    const texture = new THREE.CanvasTexture(canvas);
+                    texture.wrapS = THREE.ClampToEdgeWrapping;
+                    texture.wrapT = THREE.ClampToEdgeWrapping;
+                    texture.minFilter = THREE.LinearFilter;
+                    texture.magFilter = THREE.LinearFilter;
+                    
+                    const skyboxMaterial = new THREE.MeshBasicMaterial({
+                        map: texture,
+                        side: THREE.BackSide
+                    });
+                    
+                    const skybox = new THREE.Mesh(skyboxGeometry, skyboxMaterial);
+                    this.scene.add(skybox);
+                    
+                } catch (error) {
+                    console.warn('Skybox creation failed:', error);
+                    const skyboxGeometry = new THREE.SphereGeometry(500, 32, 32);
+                    const skyboxMaterial = new THREE.MeshBasicMaterial({
+                        color: 0x0074D9,
+                        side: THREE.BackSide
+                    });
+                    const skybox = new THREE.Mesh(skyboxGeometry, skyboxMaterial);
+                    this.scene.add(skybox);
+                }
+            }
+
+            setupRenderer() {
+                const canvas = document.getElementById('viewer');
+                this.renderer = new THREE.WebGLRenderer({ 
+                    canvas, 
+                    antialias: true,
+                    powerPreference: "high-performance"
+                });
+                
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                this.renderer.shadowMap.enabled = true;
+                this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            }
+
+            setupCamera() {
+                this.camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+                this.updateCameraPosition();
+            }
+
+            updateCameraPosition() {
+                if (this.cameraAnchor) {
+                    const phi = this.cameraRotation.y;
+                    const theta = this.cameraRotation.x;
+                    
+                    const x = this.cameraDistance * Math.sin(theta) * Math.cos(phi);
+                    const y = this.cameraDistance * Math.sin(phi);
+                    const z = this.cameraDistance * Math.cos(theta) * Math.cos(phi);
+                    
+                    this.camera.position.set(x, y, z);
+                    this.camera.lookAt(this.cameraTarget);
+                }
+            }
+
+            setupLighting() {
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+                this.scene.add(ambientLight);
+
+                const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+                directionalLight.position.set(50, 50, 25);
+                directionalLight.castShadow = true;
+                directionalLight.shadow.mapSize.width = 2048;
+                directionalLight.shadow.mapSize.height = 2048;
+                this.scene.add(directionalLight);
+
+                const fillLight = new THREE.DirectionalLight(0xffffff, 0.4);
+                fillLight.position.set(-30, 20, 30);
+                this.scene.add(fillLight);
+            }
+
+            setupEventListeners() {
+                document.addEventListener('keydown', (e) => {
+                    this.keys[e.key.toLowerCase()] = true;
+                });
+
+                document.addEventListener('keyup', (e) => {
+                    this.keys[e.key.toLowerCase()] = false;
+                });
+
+                // AUDIO CONTROLS
+                document.getElementById('playPauseBtn').addEventListener('click', () => {
+                    this.togglePlayPause();
+                });
+
+                document.getElementById('muteBtn').addEventListener('click', () => {
+                    this.toggleMute();
+                });
+
+                document.getElementById('backBtn').addEventListener('click', () => {
+                    this.skipBack();
+                });
+
+                document.getElementById('forwardBtn').addEventListener('click', () => {
+                    this.skipForward();
+                });
+
+                document.getElementById('volumeSlider').addEventListener('input', (e) => {
+                    this.setVolume(parseInt(e.target.value));
+                });
+
+                // Camera controls
+                const canvas = this.renderer.domElement;
+                
+                canvas.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                });
+
+                canvas.addEventListener('mousedown', (e) => {
+                    if (e.button === 2) {
+                        this.isRightMouseDown = true;
+                        this.lastMousePosition.set(e.clientX, e.clientY);
+                        document.body.classList.add('grabbing-cursor');
+                        e.preventDefault();
+                    } else if (e.button === 0) {
+                        this.isLeftMouseDown = true;
+                        this.handleBlockClick();
+                    }
+                });
+
+                document.addEventListener('mouseup', (e) => {
+                    if (e.button === 2) {
+                        this.isRightMouseDown = false;
+                        document.body.classList.remove('grabbing-cursor');
+                    } else if (e.button === 0) {
+                        this.isLeftMouseDown = false;
+                        this.lastPlacedBlock = null;
+                    }
+                });
+
+                document.addEventListener('mousemove', (e) => {
+                    const rect = this.renderer.domElement.getBoundingClientRect();
+                    this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+                    if (this.isRightMouseDown && this.cameraAnchor) {
+                        const deltaX = e.clientX - this.lastMousePosition.x;
+                        const deltaY = e.clientY - this.lastMousePosition.y;
+                        
+                        this.cameraRotation.x += deltaX * 0.005;
+                        this.cameraRotation.y += deltaY * 0.005;
+                        
+                        this.cameraRotation.y = Math.max(-Math.PI/2 + 0.1, Math.min(Math.PI/2 - 0.1, this.cameraRotation.y));
+                        
+                        this.updateCameraPosition();
+                    }
+
+                    if (this.isLeftMouseDown) {
+                        this.handleContinuousBlockPlacement();
+                    }
+
+                    this.lastMousePosition.set(e.clientX, e.clientY);
+                });
+
+                document.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    const zoomSpeed = 0.001;
+                    this.cameraDistance *= (1 + e.deltaY * zoomSpeed);
+                    this.cameraDistance = Math.max(5, Math.min(100, this.cameraDistance));
+                    this.updateCameraPosition();
+                }, { passive: false });
+
+                window.addEventListener('resize', () => this.onWindowResize());
+
+                // Real-time updates
+                document.getElementById('modelSelect').addEventListener('change', (e) => {
+                    this.generateModel(e.target.value);
+                });
+
+                document.getElementById('layerSlider').addEventListener('input', (e) => {
+                    this.currentLayer = parseInt(e.target.value);
+                    document.getElementById('layerValue').textContent = this.currentLayer;
+                    this.filterLayers();
+                });
+
+                document.getElementById('showAllLayers').addEventListener('change', (e) => {
+                    this.showAllLayers = e.target.checked;
+                    this.filterLayers();
+                });
+
+                // Real-time dimension updates
+                let dimensionTimeout;
+                ['widthInput', 'heightInput', 'lengthInput'].forEach(id => {
+                    document.getElementById(id).addEventListener('input', (e) => {
+                        clearTimeout(dimensionTimeout);
+                        dimensionTimeout = setTimeout(() => {
+                            this.updateDimensions();
+                        }, 300);
+                    });
+                });
+
+                document.querySelectorAll('.block-option').forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        document.querySelectorAll('.block-option').forEach(opt => opt.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.blockColor = parseInt(e.target.dataset.color);
+                        this.blockMaterial = e.target.dataset.name;
+                        document.getElementById('materialName').textContent = this.blockMaterial;
+                        this.updateBlockColors();
+                    });
+                });
+            }
+
+            updateDimensions() {
+                try {
+                    const newWidth = parseInt(document.getElementById('widthInput').value);
+                    const newHeight = parseInt(document.getElementById('heightInput').value);
+                    const newLength = parseInt(document.getElementById('lengthInput').value);
+                    
+                    if (newWidth < 3 || newWidth > 100 || 
+                        newHeight < 3 || newHeight > 100 || 
+                        newLength < 3 || newLength > 100) {
+                        document.getElementById('widthInput').value = this.width;
+                        document.getElementById('heightInput').value = this.height;
+                        document.getElementById('lengthInput').value = this.length;
+                        return;
+                    }
+                    
+                    this.width = newWidth;
+                    this.height = newHeight;
+                    this.length = newLength;
+                    
+                    const currentModel = document.getElementById('modelSelect').value;
+                    this.generateModel(currentModel);
+                    
+                } catch (error) {
+                    document.getElementById('widthInput').value = this.width;
+                    document.getElementById('heightInput').value = this.height;
+                    document.getElementById('lengthInput').value = this.length;
+                }
+            }
+
+            generateModel(modelType) {
+                this.showLoading();
+                this.clearBlocks();
+                
+                setTimeout(() => {
+                    try {
+                        switch(modelType) {
+                            case 'sphere':
+                                this.createMinecraftSphere();
+                                break;
+                            case 'cube':
+                                this.createMinecraftCube();
+                                break;
+                            case 'pyramid':
+                                this.createMinecraftPyramid();
+                                break;
+                            case 'dome':
+                                this.createMinecraftDome();
+                                break;
+                            case 'cylinder':
+                                this.createMinecraftCylinder();
+                                break;
+                            case 'torus':
+                                this.createMinecraftTorus();
+                                break;
+                            case 'stairs':
+                                this.createMinecraftStairs();
+                                break;
+                            case 'arch':
+                                this.createMinecraftArch();
+                                break;
+                        }
+
+                        this.updateStats();
+                        this.filterLayers();
+                        this.updateBlockColors();
+                        this.hideLoading();
+                    } catch (error) {
+                        this.showError('Failed to generate model: ' + error.message);
+                    }
+                }, 100);
+            }
+
+            createMinecraftSphere() {
+                const radius = Math.min(this.width, this.height, this.length) / 2;
+                const centerX = 0;
+                const centerY = 0;
+                const centerZ = 0;
+
+                for (let x = -this.width/2; x <= this.width/2; x++) {
+                    for (let y = -this.height/2; y <= this.height/2; y++) {
+                        for (let z = -this.length/2; z <= this.length/2; z++) {
+                            const distance = Math.sqrt(x*x + y*y + z*z);
+                            if (distance <= radius) {
+                                this.addBlock(x, y, z);
+                            }
+                        }
+                    }
+                }
+            }
+
+            createMinecraftCube() {
+                for (let x = -this.width/2; x <= this.width/2; x++) {
+                    for (let y = -this.height/2; y <= this.height/2; y++) {
+                        for (let z = -this.length/2; z <= this.length/2; z++) {
+                            this.addBlock(x, y, z);
+                        }
+                    }
+                }
+            }
+
+            createMinecraftPyramid() {
+                const height = this.height;
+                
+                for (let y = 0; y < height; y++) {
+                    const size = height - y;
+                    for (let x = -size; x <= size; x++) {
+                        for (let z = -size; z <= size; z++) {
+                            this.addBlock(x, y, z);
+                        }
+                    }
+                }
+            }
+
+            createMinecraftDome() {
+                const radius = Math.min(this.width, this.length) / 2;
+                const height = this.height;
+
+                for (let x = -this.width/2; x <= this.width/2; x++) {
+                    for (let z = -this.length/2; z <= this.length/2; z++) {
+                        const distance = Math.sqrt(x*x + z*z);
+                        if (distance <= radius) {
+                            const y = Math.floor(Math.cos((distance / radius) * Math.PI / 2) * height);
+                            for (let h = 0; h <= y; h++) {
+                                this.addBlock(x, h, z);
+                            }
+                        }
+                    }
+                }
+            }
+
+            createMinecraftCylinder() {
+                const radius = Math.min(this.width, this.length) / 2;
+                const centerX = 0;
+                const centerZ = 0;
+
+                for (let y = -this.height/2; y <= this.height/2; y++) {
+                    for (let x = -this.width/2; x <= this.width/2; x++) {
+                        for (let z = -this.length/2; z <= this.length/2; z++) {
+                            const distance = Math.sqrt((x-centerX)*(x-centerX) + (z-centerZ)*(z-centerZ));
+                            if (distance <= radius) {
+                                this.addBlock(x, y, z);
+                            }
+                        }
+                    }
+                }
+            }
+
+            createMinecraftTorus() {
+                const majorRadius = Math.min(this.width, this.length) / 2;
+                const minorRadius = Math.min(majorRadius / 3, this.height / 2);
+
+                for (let x = -this.width/2; x <= this.width/2; x++) {
+                    for (let y = -this.height/2; y <= this.height/2; y++) {
+                        for (let z = -this.length/2; z <= this.length/2; z++) {
+                            const distance = Math.sqrt(x*x + z*z);
+                            const torusDistance = Math.sqrt((distance - majorRadius)*(distance - majorRadius) + y*y);
+                            if (torusDistance <= minorRadius) {
+                                this.addBlock(x, y, z);
+                            }
+                        }
+                    }
+                }
+            }
+
+            createMinecraftStairs() {
+                const steps = this.height;
+                const stepWidth = this.width;
+                const stepDepth = this.length / steps;
+
+                for (let step = 0; step < steps; step++) {
+                    for (let x = -stepWidth/2; x <= stepWidth/2; x++) {
+                        for (let z = -stepDepth * (step + 1); z <= -stepDepth * step; z++) {
+                            for (let y = step; y <= step; y++) {
+                                this.addBlock(x, y, z);
+                            }
+                        }
+                    }
+                }
+            }
+
+            createMinecraftArch() {
+                const width = this.width;
+                const height = this.height;
+                const depth = this.length;
+
+                // Create the arch structure
+                for (let y = 0; y < height; y++) {
+                    for (let x = -width/2; x <= width/2; x++) {
+                        for (let z = -depth/2; z <= depth/2; z++) {
+                            // Create arch shape
+                            if (y < height/2 || Math.abs(x) <= width/2 - y/2) {
+                                this.addBlock(x, y, z);
+                            }
+                        }
+                    }
+                }
+            }
+
+            addBlock(x, y, z) {
+                const geometry = new THREE.BoxGeometry(1, 1, 1);
+                const material = new THREE.MeshStandardMaterial({ 
+                    color: this.blockColor,
+                    roughness: 0.7,
+                    metalness: 0.1
+                });
+                
+                const block = new THREE.Mesh(geometry, material);
+                block.position.set(x, y, z);
+                
+                // Fix layer calculation to start at 1
+                const layer = Math.floor(y + this.height/2);
+                block.userData = {
+                    isPlaced: false,
+                    originalColor: this.blockColor,
+                    layer: layer + 1 // Add 1 to make layers start at 1
+                };
+                
+                block.castShadow = true;
+                block.receiveShadow = true;
+                
+                this.scene.add(block);
+                this.blocks.push(block);
+            }
+
+            clearBlocks() {
+                this.blocks.forEach(block => {
+                    this.scene.remove(block);
+                });
+                this.blocks = [];
+                this.stats.placed = 0;
+                this.stats.total = 0;
+            }
+
+            handleBlockClick() {
+                this.raycaster.setFromCamera(this.mouse, this.camera);
+                const intersects = this.raycaster.intersectObjects(this.blocks);
+                
+                if (intersects.length > 0) {
+                    const block = intersects[0].object;
+                    if (!block.userData.isPlaced) {
+                        block.material.color.setHex(this.placedColor);
+                        block.userData.isPlaced = true;
+                        this.stats.placed++;
+                        this.updateStats();
+                    }
+                }
+            }
+
+            handleContinuousBlockPlacement() {
+                this.raycaster.setFromCamera(this.mouse, this.camera);
+                const intersects = this.raycaster.intersectObjects(this.blocks);
+                
+                if (intersects.length > 0) {
+                    const block = intersects[0].object;
+                    if (!block.userData.isPlaced && block !== this.lastPlacedBlock) {
+                        block.material.color.setHex(this.placedColor);
+                        block.userData.isPlaced = true;
+                        this.stats.placed++;
+                        this.updateStats();
+                        this.lastPlacedBlock = block;
+                    }
+                }
+            }
+
+            filterLayers() {
+                this.blocks.forEach(block => {
+                    if (this.showAllLayers || block.userData.layer === this.currentLayer) {
+                        block.visible = true;
+                    } else {
+                        block.visible = false;
+                    }
+                });
+                document.getElementById('currentLayer').textContent = `${this.currentLayer}/${this.height}`;
+            }
+
+            updateBlockColors() {
+                this.blocks.forEach(block => {
+                    if (!block.userData.isPlaced) {
+                        block.material.color.setHex(this.blockColor);
+                        block.userData.originalColor = this.blockColor;
+                    }
+                });
+            }
+
+            updateStats() {
+                this.stats.total = this.blocks.length;
+                const progress = this.stats.total > 0 ? (this.stats.placed / this.stats.total) * 100 : 0;
+                
+                document.getElementById('placedCount').textContent = this.stats.placed;
+                document.getElementById('totalCount').textContent = this.stats.total;
+                document.getElementById('progressFill').style.width = `${progress}%`;
+                document.getElementById('progressText').textContent = `${Math.round(progress)}%`;
+            }
+
+            showLoading() {
+                document.getElementById('loading').style.display = 'flex';
+            }
+
+            hideLoading() {
+                document.getElementById('loading').style.display = 'none';
+            }
+
+            showError(message) {
+                alert(message);
+            }
+
+            onWindowResize() {
+                this.camera.aspect = window.innerWidth / window.innerHeight;
+                this.camera.updateProjectionMatrix();
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+
+            animate() {
+                requestAnimationFrame(() => this.animate());
+                
+                // Handle camera movement with WASD
+                if (this.cameraAnchor) {
+                    const moveSpeed = 0.1;
+                    if (this.keys['w']) {
+                        this.cameraTarget.z -= moveSpeed;
+                    }
+                    if (this.keys['s']) {
+                        this.cameraTarget.z += moveSpeed;
+                    }
+                    if (this.keys['a']) {
+                        this.cameraTarget.x -= moveSpeed;
+                    }
+                    if (this.keys['d']) {
+                        this.cameraTarget.x += moveSpeed;
+                    }
+                    if (this.keys['q']) {
+                        this.cameraTarget.y += moveSpeed;
+                    }
+                    if (this.keys['e']) {
+                        this.cameraTarget.y -= moveSpeed;
+                    }
+                    this.updateCameraPosition();
+                }
+
+                this.renderer.render(this.scene, this.camera);
+            }
+        }
+
+        // Initialize the application when the page loads
+        window.addEventListener('load', () => {
+            new TysBuildingTools();
+        });
+    </script>
+</body>
+</html>
